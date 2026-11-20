@@ -1,0 +1,22 @@
+{
+  "name": "dsh-llm-gateway",
+  "version": "0.1.0",
+  "description": "Expose every DSH-configured model route as one OpenAI-compatible endpoint (loopback, token-gated), so other apps such as Reveric/幻界 can reuse the harness's providers instead of re-entering keys.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "files": [
+    "lib",
+    "tests",
+    "cordis.patch.yml",
+    "README.md"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "node tests/protocol.test.mjs && node tests/gateway.test.mjs"
+  },
+  "license": "MIT"
+}

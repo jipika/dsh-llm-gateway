@@ -1,0 +1,20 @@
+# dsh-llm-gateway：把 DSH 的全部模型路由暴露成一个 OpenAI 兼容端点。
+#
+# 配置项（都在下面这一行的 config 里改）：
+#   enabled  false 可整体关掉
+#   host     默认 127.0.0.1；改成非 loopback 必须同时给 token
+#   port     0 = 系统分配（真值看宿主日志）；想固定就填 38765 之类
+#   token    留空 = 自动生成并存 ~/.dsh/llm-gateway/api-key（0600）
+#
+# 端口与 token：
+#   curl -s http://127.0.0.1:<port>/health
+#   curl -s http://127.0.0.1:<port>/v1/models -H "authorization: Bearer $(cat ~/.dsh/llm-gateway/api-key)"
+#
+# 回滚 = 删掉下面这个 insert 块（或把 enabled 改 false），重启宿主。
+- insert:
+    - id: dsh-llm-gateway
+      name: dsh-llm-gateway
+      config:
+        enabled: true
+        host: '127.0.0.1'
+        port: 0
